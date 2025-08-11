@@ -590,7 +590,7 @@ const TaskModal = ({ isOpen, onClose, onSubmit, projects, selectedProject }) => 
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="New Mission Assignment">
+    <Modal isOpen={isOpen} onClose={onClose} title="New Battle Mission Assignment">
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">Mission Title</label>
