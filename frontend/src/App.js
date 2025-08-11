@@ -74,9 +74,55 @@ const Dashboard = () => {
       const response = await axios.post(`${API}/tasks`, taskData);
       setTasks([response.data, ...tasks]);
       setIsTaskModalOpen(false);
-      loadDashboardData(); // Refresh stats
+      
+      // Launch battle for new task
+      setBattleTask(response.data);
+      setIsBattleModalOpen(true);
     } catch (error) {
       console.error('Error creating task:', error);
+    }
+  };
+
+  const handleBattleResult = async (result) => {
+    try {
+      // Update the task based on battle result
+      const updateData = {
+        status: result.completed ? 'completed' : 'in_progress',
+        actual_time_spent: Math.floor(Math.random() * 120) + 30 // Random time for demo
+      };
+      
+      await axios.put(`${API}/tasks/${battleTask.id}`, updateData);
+      
+      // Show notification
+      setBattleNotification({ show: true, result });
+      
+      // Refresh dashboard data
+      loadDashboardData();
+      
+      // Handle territory conquest if completed successfully
+      if (result.completed && result.victory) {
+        await handleTerritoryConquest(result.skillPoints);
+      }
+      
+    } catch (error) {
+      console.error('Error updating task after battle:', error);
+    }
+  };
+
+  const handleTerritoryConquest = async (skillPoints) => {
+    try {
+      // Find an unconquered territory that can be unlocked
+      const availableTerritory = territories.find(t => 
+        !t.is_conquered && userStats.total_skill_points + skillPoints >= t.required_skill_points
+      );
+      
+      if (availableTerritory) {
+        await axios.post(`${API}/territories/${availableTerritory.id}/conquer`, {
+          task_id: battleTask.id
+        });
+      }
+    } catch (error) {
+      console.error('Error conquering territory:', error);
     }
   };
 
