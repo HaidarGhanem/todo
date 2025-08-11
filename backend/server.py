@@ -397,12 +397,16 @@ async def update_user_stats_on_completion(task: dict, skill_points: int):
     category = task.get("category", "battle")
     expertise_field = f"{category}_expertise"
     
-    update_dict = {
+    # Separate increment and set operations
+    inc_dict = {
         "total_skill_points": skill_points,
         "total_tasks_completed": 1,
         "experience_points": skill_points,
-        "last_activity": datetime.utcnow(),
         expertise_field: skill_points
+    }
+    
+    set_dict = {
+        "last_activity": datetime.utcnow()
     }
     
     # Update streak logic
@@ -413,18 +417,20 @@ async def update_user_stats_on_completion(task: dict, skill_points: int):
         
         if last_activity and (datetime.utcnow() - last_activity).days <= 1:
             new_streak = current_streak + 1
-            update_dict["current_streak"] = new_streak
+            inc_dict["current_streak"] = 1  # Increment by 1
             if new_streak > stats.get("longest_streak", 0):
-                update_dict["longest_streak"] = new_streak
+                set_dict["longest_streak"] = new_streak
         else:
-            update_dict["current_streak"] = 1
+            set_dict["current_streak"] = 1
     else:
-        update_dict["current_streak"] = 1
-        update_dict["longest_streak"] = 1
+        set_dict["current_streak"] = 1
+        set_dict["longest_streak"] = 1
+    
+    update_operations = {"$inc": inc_dict, "$set": set_dict}
     
     await db.user_stats.update_one(
         {},
-        {"$inc": update_dict},
+        update_operations,
         upsert=True
     )
     
