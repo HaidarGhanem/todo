@@ -35,6 +35,11 @@ const Dashboard = () => {
   const [isTaskModalOpen, setIsTaskModalOpen] = useState(false);
   const [isProjectModalOpen, setIsProjectModalOpen] = useState(false);
   const [editingTask, setEditingTask] = useState(null);
+  
+  // Battle system states
+  const [isBattleModalOpen, setIsBattleModalOpen] = useState(false);
+  const [battleTask, setBattleTask] = useState(null);
+  const [battleNotification, setBattleNotification] = useState({ show: false, result: null });
 
   // Load initial data
   useEffect(() => {
