@@ -15,6 +15,7 @@ import {
   StatusBadge,
   CategoryBadge
 } from './Components';
+import { BattleModal, BattleNotification } from './BattleSystem';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
