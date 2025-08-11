@@ -274,7 +274,7 @@ const Dashboard = () => {
                     className="w-full bg-gradient-to-r from-purple-500 to-indigo-600 text-white p-4 rounded-xl hover:from-purple-600 hover:to-indigo-700 transition-all duration-200 flex items-center justify-center gap-3"
                   >
                     <span className="text-xl">⚔️</span>
-                    <span className="font-semibold">New Mission</span>
+                    <span className="font-semibold">New Battle Mission</span>
                   </button>
                   <button 
                     onClick={() => setIsProjectModalOpen(true)}
