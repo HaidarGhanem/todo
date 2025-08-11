@@ -337,7 +337,7 @@ const Dashboard = () => {
                 className="bg-gradient-to-r from-purple-500 to-indigo-600 text-white px-6 py-3 rounded-xl hover:from-purple-600 hover:to-indigo-700 transition-all duration-200 flex items-center gap-2"
               >
                 <span>⚔️</span>
-                New Mission
+                New Battle Mission
               </button>
             </div>
 
