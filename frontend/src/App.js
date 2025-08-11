@@ -540,6 +540,20 @@ const Dashboard = () => {
         onClose={() => setIsProjectModalOpen(false)}
         onSubmit={createProject}
       />
+
+      {/* Battle System */}
+      <BattleModal 
+        isOpen={isBattleModalOpen}
+        onClose={() => setIsBattleModalOpen(false)}
+        task={battleTask}
+        onBattleResult={handleBattleResult}
+      />
+
+      <BattleNotification 
+        show={battleNotification.show}
+        result={battleNotification.result}
+        onClose={() => setBattleNotification({ show: false, result: null })}
+      />
     </div>
   );
 };
