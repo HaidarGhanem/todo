@@ -600,7 +600,7 @@ const TaskModal = ({ isOpen, onClose, onSubmit, projects, selectedProject }) => 
             value={formData.title}
             onChange={(e) => setFormData({...formData, title: e.target.value})}
             className="w-full px-4 py-2 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500"
-            placeholder="Enter mission title"
+            placeholder="Enter battle mission title"
           />
         </div>
 
