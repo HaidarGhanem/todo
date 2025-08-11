@@ -361,7 +361,7 @@ const Dashboard = () => {
                   onClick={() => setIsTaskModalOpen(true)}
                   className="bg-gradient-to-r from-purple-500 to-indigo-600 text-white px-6 py-3 rounded-xl hover:from-purple-600 hover:to-indigo-700 transition-all duration-200"
                 >
-                  Create Your First Mission
+                  Create Your First Battle Mission
                 </button>
               </div>
             )}
